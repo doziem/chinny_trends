@@ -51,19 +51,20 @@ cp .env.example .env
 
 Fill in the Supabase Project URL and the publishable/anon key from **Project Settings → API**.
 
-For Vercel, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the
+For Vercel, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the
 project's **Settings → Environment Variables** for each deployment environment.
 Use the real project URL and publishable/anon key, not the example values.
 Redeploy after changing them: Vite embeds these values at build time.
 Configure each Vercel project separately.
 
-Optional WhatsApp number must be international digits only, without `+`, spaces or punctuation:
+The optional WhatsApp number must contain international digits, optionally prefixed with `+`:
 
 ```env
-VITE_WHATSAPP_NUMBER=2348012345678
+WHATSAPP_NUMBER=+2348012345678
 ```
 
-Never put the Supabase `service_role` key in a `VITE_` variable or browser code.
+The Supabase URL, publishable/anon key, and WhatsApp number are exposed to the browser.
+Never use the Supabase `service_role` key in browser code.
 
 ## 4. Install and run
 

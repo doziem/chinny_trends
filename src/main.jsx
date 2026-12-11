@@ -9,7 +9,7 @@ import "./styles.css";
 
 if (supabaseConfigError) {
   console.error(
-    "Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY and rebuild the app."
+    "Supabase is not configured. Set SUPABASE_URL and SUPABASE_ANON_KEY and rebuild the app."
   );
 }
 

@@ -17,7 +17,7 @@ export default function ProductDetails() {
   if (!product) return <><Navbar/><div className="page-loader">Loading design…</div><Footer/></>;
 
   const images = product.product_images || [];
-  const phone = import.meta.env.VITE_WHATSAPP_NUMBER || "";
+  const phone = import.meta.env.WHATSAPP_NUMBER || "";
   const message = encodeURIComponent(`Hello, I am interested in ${product.name}. Please share more details.`);
   const waLink = phone ? `https://wa.me/${phone}?text=${message}` : `mailto:hello@asoatelier.com?subject=${encodeURIComponent("Enquiry: " + product.name)}&body=${message}`;
 

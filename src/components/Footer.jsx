@@ -3,7 +3,7 @@ import { Brand } from "./Brand";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
-  const whatsapp = import.meta.env.VITE_WHATSAPP_NUMBER || "";
+  const whatsapp = import.meta.env.WHATSAPP_NUMBER || "";
   return (
     <footer className="footer" id="contact">
       <div className="container footer-grid">
