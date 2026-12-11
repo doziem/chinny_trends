@@ -75,6 +75,8 @@ npm run build
 npm run preview
 ```
 
+On Vercel, `vercel.json` routes direct requests for client-side pages to the app entry point.
+
 ## 5. Publish products
 
 Sign in with the owner account and open `/admin`.
