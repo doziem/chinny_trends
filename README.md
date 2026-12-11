@@ -51,6 +51,12 @@ cp .env.example .env
 
 Fill in the Supabase Project URL and the publishable/anon key from **Project Settings → API**.
 
+For Vercel, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the
+project's **Settings → Environment Variables** for each deployment environment.
+Use the real project URL and publishable/anon key, not the example values.
+Redeploy after changing them: Vite embeds these values at build time.
+Configure each Vercel project separately.
+
 Optional WhatsApp number must be international digits only, without `+`, spaces or punctuation:
 
 ```env

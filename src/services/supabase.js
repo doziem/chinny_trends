@@ -1,13 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const url = import.meta.env.VITE_SUPABASE_URL?.trim();
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
 
-if (!url || !key) {
-  console.warn("Supabase environment variables are missing. Add them to .env.");
-}
+export const supabaseConfigError =
+  !url || !key ||
+  url === "https://your-project.supabase.co" ||
+  url === "https://placeholder.supabase.co" ||
+  key === "your-anon-key" ||
+  key === "placeholder-anon-key";
 
-export const supabase = createClient(
-  url || "https://placeholder.supabase.co",
-  key || "placeholder-anon-key"
-);
+export const supabase = supabaseConfigError ? null : createClient(url, key);
